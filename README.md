@@ -144,4 +144,3 @@ Open an issue in the repository and include:
 - Relevant logs (from `workspace/history/` or app logs)
 
 Or email: `senapati.koushik.99@gmail.com`
-````[cite: 1, 2, 3, 4, 5, 6, 8]
