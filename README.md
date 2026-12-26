@@ -3,121 +3,144 @@
 LocalForge is a Windows-first API workbench for building, sending, and running HTTP requests and collections.
 
 **Release artifact**
-- LocalForge-Setup-1.0.5-x64.exe (unsigned)
+- **File:** `LocalForge-Setup-1.0.5-x64.exe` (unsigned)
+- **SHA-256:** `03272BE81293DFC5A275D75737DEA3E37D4214376BB3ABFBCEF40960AF34FB69`
 
 ---
 
-## Screenshots (placeholders)
+## Screenshots
 
-The images below are placeholders included directly in this README. Replace them by editing this file and replacing the data URIs with your actual screenshots (or upload image files to the repo and replace the src with relative paths).
+### Main Window & Collection Variables
+Manage collections, environments, and history from the left sidebar, switch active environments and workspaces from the top bar, monitor live CPU/RAM usage, and configure collection-level variables, authorization, and scripts.
 
-### Main window
+![LocalForge Main Window](Images/Main_window.png)
 
-<img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='220'><rect width='100%25' height='100%25' fill='rgb(20,20,20)'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='rgb(255,165,0)' font-size='20' font-family='Arial,Helvetica,sans-serif'>Main window placeholder</text></svg>" alt="Main window placeholder" />
+### Collection Runner Configuration
+Select an environment, configure iteration counts and request delays (ms), and review total request/execution counts before launching a run.
 
-### Collection authorization (masked token) placeholder
+![Collection Runner Configuration](Images/execution.png)
 
-<img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='160'><rect width='100%25' height='100%25' fill='rgb(24,24,24)'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='rgb(46,204,113)' font-size='18' font-family='Arial,Helvetica,sans-serif'>Collection auth (masked token) placeholder</text></svg>" alt="Collection auth placeholder" />
+### Run Results & Rerun Request
+View aggregated pass/fail metrics for requests and test assertions, HTTP status breakdowns, total/average execution time, and trigger single-request reruns directly from the results table.
 
-### Environment editor placeholder
+![Run Results](Images/results.png)
 
-<img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='180'><rect width='100%25' height='100%25' fill='rgb(18,18,18)'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='rgb(52,152,219)' font-size='18' font-family='Arial,Helvetica,sans-serif'>Environment editor placeholder</text></svg>" alt="Environment editor placeholder" />
+### Export Run Reports
+Re-execute the entire run or export detailed execution reports as HTML or JSON.
 
-### Run results / Rerun request placeholder
-
-<img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='160'><rect width='100%25' height='100%25' fill='rgb(16,16,16)'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='rgb(241,196,15)' font-size='18' font-family='Arial,Helvetica,sans-serif'>Run results and Rerun request placeholder</text></svg>" alt="Run results placeholder" />
+![Export Run Results](Images/resultsexport.png)
 
 ---
 
 ## Quick Install (Windows)
 
 1. Download `LocalForge-Setup-1.0.5-x64.exe` from this release.
-2. Run the EXE and follow the NSIS installer dialog. (Unsigned installer — Windows may warn.)
-3. Launch LocalForge. On first run, select or create a workspace folder. LocalForge stores collections, environments, history, and backups there.
+2. *(Recommended)* Verify the SHA-256 checksum (steps below).
+3. Run the EXE and follow the NSIS installer dialog. *(Unsigned installer — Windows SmartScreen may warn.)*
+4. Launch LocalForge. On first run, select or create a workspace folder. LocalForge stores collections, environments, history, results, and backups there.
 
-Uninstall:
-- Use Windows Settings → Apps → LocalForge → Uninstall, or run the uninstaller created by the installer. Back up your workspace first.
+### Verify Download (SHA-256)
 
----
+Because the installer is unsigned, verify the file integrity before running it:
 
-## Workspace layout and manual import
+1. Open **PowerShell** in the folder where you downloaded the installer.
+2. Run:
+   ```powershell
+   Get-FileHash .\LocalForge-Setup-1.0.5-x64.exe -Algorithm SHA256
+   ```
+3. Confirm the output hash matches:
+   ```text
+   03272BE81293DFC5A275D75737DEA3E37D4214376BB3ABFBCEF40960AF34FB69
+   ```
 
-Workspace folder layout:
-- `collections/` — drop collection JSON files (Postman-style)
-- `environments/` — drop environment JSON files
-- `history/`, `results/`, `.trash/`, `.localforge/` — app data/backups
-
-Manual import:
-- Copy a Postman-style collection JSON into `workspace/collections/`.
-- Copy an environment JSON into `workspace/environments/`.
-- In the app click the Refresh Workspace button to detect new files.
-
-Notes:
-- Exported files may include saved values (secrets). Redact before sharing.
+**Uninstall:**
+- Use **Windows Settings → Apps → LocalForge → Uninstall**, or run the uninstaller created by the installer. Back up your workspace first.
 
 ---
 
-## Quick Start (user-focused)
+## Workspace Layout & Manual Import
 
-1. Open LocalForge → choose workspace.
-2. Explorer (left): Collections, Environments, History.
-3. Open a collection → use the Variables / Authorization / Scripts tabs.
-4. Create/open a request:
-   - Set method, URL, query params, headers, body (raw / form-data / urlencoded).
-   - Use `{{variableName}}` placeholders. Variable precedence: Request (local) > Environment > Collection > Legacy globals.
-5. Named environments:
-   - Use the ⋮ menu on an environment row for Edit variables, Rename, Export, Delete (Delete creates a `.trash` backup).
-6. Authorization & secrets:
-   - Collection-level auth (Bearer, Basic, API key) saves masked values; click the eye to reveal/re-mask the stored literal or variable reference (revealing shows what is stored, not the evaluated runtime secret).
-7. Run collections:
-   - Click Run Collection, pick a run environment, start.
-   - From results use **Rerun request** to open a new tab and execute only that request using the run’s environment.
-8. Import:
-   - Paste cURL into the import box or import Postman collections.
+LocalForge uses a local folder-based workspace for full offline persistence:
 
----
+![Workspace Folder Layout](Images/workspacefolder.png)
 
-## User-visible features
+**Workspace folder layout:**
+- `collections/` — Postman-style collection JSON files
+- `environments/` — Environment JSON files
+- `requests/` — Standalone request files
+- `history/` — Request execution history
+- `results/` — Saved collection run results and exports
+- `.trash/`, `.localforge/` — App metadata and deletion backups
 
-- Request composer (methods, URL, params, headers, body modes)
-- Collection editor: Variables, Authorization (Bearer/Basic/API key), Scripts (pre-request/test)
-- Environment editor with Edit / Rename / Export / Delete and disk-backed persistence
-- Single-request rerun from collection results (opens new tab, one-shot send)
-- Secret masking + reveal control for stored values/variable refs
-- Import/Export: Postman and cURL variants
-- Binary downloads with bounded response handling
-- Script support with sandboxed Visualizer iframe
-- Workspace persistence and `.trash` backups for deletions
+**Manual import:**
+1. Copy a Postman-style collection JSON into `workspace/collections/`.
+2. Copy an environment JSON into `workspace/environments/`.
+3. In the app, click the **Refresh Workspace** button to detect new files.
+
+> **Note:** Exported files may include saved values (secrets). Redact sensitive values before sharing.
 
 ---
 
-## Limitations & important caveats
+## Quick Start
 
-- Performance testing: the Performance panel is present but full, production-ready performance testing integrations are NOT complete. Use dedicated load tools (JMeter, k6, Locust) for heavy-load testing.
-- Security testing: only passive/static checks are included; full dynamic scanning is NOT implemented.
-- Not full Postman/Newman parity: some pm.* APIs (e.g., pm.execution.runRequest), persistent cookie-jar behavior, and advanced Visualizer helpers are unsupported.
-- Secret reveal: eye shows stored literal or `{{var}}` reference — it does not resolve or substitute the runtime secret.
-- Very large responses are bounded after decompression and may be truncated.
-- Exported files may include saved secrets — redact before sharing.
+1. Open LocalForge and select your workspace folder.
+2. Use the left sidebar to browse **Collections**, **Environments**, and **History**.
+3. Open a collection to configure **Variables**, **Authorization**, and **Scripts**.
+4. Create or open a request:
+   - Set method, URL, query params, headers, and body (`raw` / `form-data` / `urlencoded`).
+   - Use `{{variableName}}` placeholders. Variable precedence: `Request (local) > Environment > Collection > Legacy globals`.
+5. **Named environments:**
+   - Use the `⋮` menu on an environment row to **Edit variables**, **Rename**, **Export**, or **Delete** *(deleting creates a `.trash` backup)*.
+6. **Authorization & secrets:**
+   - Collection-level auth (Bearer, Basic, API key) saves masked values. Click the eye icon to reveal/re-mask the stored literal or variable reference *(revealing shows what is stored, not the evaluated runtime secret)*.
+7. **Run collections:**
+   - Click **Run Collection**, select an environment, set iterations and delay, and start the run.
+   - From the results view, use **Rerun request** to open a new tab and execute only that request using the run's environment, or export the report via **Export HTML** / **Export JSON**.
+8. **Import:**
+   - Paste cURL into the import box individual api's or import Postman collections directly to the workspace examples (collections/environments) folder manualy.
+
+---
+
+## Features
+
+- **Request composer:** HTTP methods, URL, query params, headers, and multiple body modes
+- **Collection editor:** Variables, Authorization (Bearer / Basic / API key), and Scripts (pre-request / test)
+- **Collection runner:** Configurable iterations and delays, aggregated request/test summaries, and single-request reruns
+- **Report exports:** Export collection run results to **HTML** and **JSON**
+- **Environment manager:** Edit, Rename, Export, and Delete with disk-backed persistence
+- **Secret masking:** Masked storage with reveal control for stored values and variable references
+- **Import / Export:** Postman collections and cURL support
+- **System monitor:** Real-time CPU and RAM usage indicators in the top bar
+- **Response handling:** Binary downloads with bounded response handling and sandboxed Visualizer iframe support
+- **Local persistence:** Git-friendly workspace folder structure with `.trash` deletion backups
+
+---
+
+## Limitations & Important Caveats
+
+- **Performance testing:** The Performance panel is present, but full production-ready load testing integrations are not complete.
+- **Security testing:** Only passive/static UI, scanning is not implemented.
+- **Postman/Newman parity:** Some `pm.*` APIs (e.g., `pm.execution.runRequest`), persistent cookie-jar behavior, and advanced Visualizer helpers are unsupported.
+- **Secret reveal:** The eye icon displays the stored literal or `{{var}}` reference—it does not resolve or substitute the runtime secret.
+- **Large responses:** Very large responses are bounded after decompression and may be truncated.
+- **Exported secrets:** Exported files may contain saved secrets—redact before sharing.
 
 ---
 
 ## Troubleshooting & FAQs
 
-- App blocked by SmartScreen: verify SHA-256 and run installer if you trust the source.
-- Workspace empty: ensure the correct folder was selected and `collections/` and `environments/` exist. Click Refresh Workspace.
-- Secrets not resolved: revealed value is the stored literal or `{{ref}}`. To get resolved values, run the request with an environment that defines the variable.
+- **App blocked by SmartScreen:** Verify the SHA-256 checksum using the steps under [Verify Download (SHA-256)](#verify-download-sha-256) and run the installer if the hash matches.
+- **Workspace empty:** Ensure the correct folder is selected and that `collections/` and `environments/` exist inside it, then click **Refresh Workspace**.
+- **Secrets not resolved:** The revealed value shows the stored literal or `{{ref}}`. To use resolved values, run the request with an environment that defines the variable.
 
 ---
 
-## Contact / support
+## Contact & Support
 
 Open an issue in the repository and include:
-- Minimal repro steps
+- Minimal reproduction steps
 - Workspace examples (collections/environments)
-- Any logs (from the workspace `history/` or app logs)
-- Email to senapati.koushik.99@gmail.com
+- Relevant logs (from `workspace/history/` or app logs)
 
----
-
-*Generated by automation; replace placeholders with real screenshots as needed.*
+Or email: `senapati.koushik.99@gmail.com`
+````[cite: 1, 2, 3, 4, 5, 6]
