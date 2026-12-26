@@ -2,9 +2,10 @@
 
 LocalForge is a Windows-first API workbench for building, sending, and running HTTP requests and collections.
 
-**Release artifact**
-- **File:** `LocalForge-Setup-1.0.5-x64.exe` (unsigned)
+**Download (v1.0.5)**
+- **[Download `LocalForge-Setup-1.0.5-x64.exe`](https://github.com/Koushik-gitcloudAI/LocalForge/releases/download/1.0.5/LocalForge-Setup-1.0.5-x64.exe)** *(Windows x64, unsigned, 117 MB)*
 - **SHA-256:** `03272BE81293DFC5A275D75737DEA3E37D4214376BB3ABFBCEF40960AF34FB69`
+- **All Releases:** [View on GitHub Releases](https://github.com/Koushik-gitcloudAI/LocalForge/releases)
 
 ---
 
@@ -34,7 +35,7 @@ Re-execute the entire run or export detailed execution reports as HTML or JSON.
 
 ## Quick Install (Windows)
 
-1. Download `LocalForge-Setup-1.0.5-x64.exe` from this release.
+1. Download [`LocalForge-Setup-1.0.5-x64.exe`](https://github.com/Koushik-gitcloudAI/LocalForge/releases/download/1.0.5/LocalForge-Setup-1.0.5-x64.exe) from the [v1.0.5 Release page](https://github.com/Koushik-gitcloudAI/LocalForge/releases/tag/1.0.5).
 2. *(Recommended)* Verify the SHA-256 checksum (steps below).
 3. Run the EXE and follow the NSIS installer dialog. *(Unsigned installer — Windows SmartScreen may warn.)*
 4. Launch LocalForge. On first run, select or create a workspace folder. LocalForge stores collections, environments, history, results, and backups there.
@@ -97,7 +98,7 @@ LocalForge uses a local folder-based workspace for full offline persistence:
    - Click **Run Collection**, select an environment, set iterations and delay, and start the run.
    - From the results view, use **Rerun request** to open a new tab and execute only that request using the run's environment, or export the report via **Export HTML** / **Export JSON**.
 8. **Import:**
-   - Paste cURL into the import box individual api's or import Postman collections directly to the workspace examples (collections/environments) folder manualy.
+   - Paste cURL into the import box for individual APIs, or import Postman collections manually by copying them into the workspace `collections/` and `environments/` folders.
 
 ---
 
@@ -119,7 +120,7 @@ LocalForge uses a local folder-based workspace for full offline persistence:
 ## Limitations & Important Caveats
 
 - **Performance testing:** The Performance panel is present, but full production-ready load testing integrations are not complete.
-- **Security testing:** Only passive/static UI, scanning is not implemented.
+- **Security testing:** Only the passive/static UI is present; scanning is not implemented.
 - **Postman/Newman parity:** Some `pm.*` APIs (e.g., `pm.execution.runRequest`), persistent cookie-jar behavior, and advanced Visualizer helpers are unsupported.
 - **Secret reveal:** The eye icon displays the stored literal or `{{var}}` reference—it does not resolve or substitute the runtime secret.
 - **Large responses:** Very large responses are bounded after decompression and may be truncated.
@@ -143,4 +144,4 @@ Open an issue in the repository and include:
 - Relevant logs (from `workspace/history/` or app logs)
 
 Or email: `senapati.koushik.99@gmail.com`
-````[cite: 1, 2, 3, 4, 5, 6]
+````[cite: 1, 2, 3, 4, 5, 6, 8]
