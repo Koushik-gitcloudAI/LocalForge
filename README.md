@@ -1,4 +1,4 @@
-# LocalForge — v1.0.6 (Windows x64)
+# LocalForge — 1.0.6 (Windows x64)
 
 LocalForge is a local-first Windows desktop workbench for **API testing** and **Performance testing** *(with **Security** coming soon)*. It stores everything in a plain folder on your computer—no cloud account required.
 
